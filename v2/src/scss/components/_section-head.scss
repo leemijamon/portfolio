@@ -1,0 +1,21 @@
+// ==========================================================
+// Component : 섹션 제목  .section-head (__eyebrow, __title)
+// ==========================================================
+@use '../abstracts' as *;
+
+.section-head {
+  margin-bottom: var(--space-7);
+}
+
+.section-head__eyebrow {
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.section-head__title {
+  font-size: var(--fs-3xl);
+}

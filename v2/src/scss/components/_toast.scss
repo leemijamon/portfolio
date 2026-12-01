@@ -1,0 +1,16 @@
+// ==========================================================
+// Component : 토스트  .toast  (.is-visible 로 노출 — JS 단계)
+// ==========================================================
+@use '../abstracts' as *;
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-6);
+  z-index: var(--z-toast);
+  translate: -50% 0;
+
+  &:empty {
+    display: none;
+  }
+}

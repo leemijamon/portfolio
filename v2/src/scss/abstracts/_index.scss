@@ -1,0 +1,5 @@
+// 모든 partial 상단에서 `@use '../abstracts' as *;` 로 불러 쓴다.
+// (CSS를 출력하지 않는 변수·믹스인만 둔다)
+@forward 'tokens';
+@forward 'breakpoints';
+@forward 'mixins';

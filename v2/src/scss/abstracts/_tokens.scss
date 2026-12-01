@@ -1,0 +1,117 @@
+// ==========================================================
+// Design Tokens
+// - SCSS 맵으로 정의하고 base/_root.scss 에서 CSS 변수로 내보낸다.
+// - 컴포넌트·섹션에서는 CSS 변수(var(--color-primary))를 쓴다.
+// - 색상 값은 임시(무채색 + 포인트 1색). Figma 시안 확정 후 이 파일만 교체.
+// ==========================================================
+
+// ---------- Color ----------
+$colors: (
+  'bg':            #fafafa,   // 페이지 배경
+  'surface':       #ffffff,   // 카드·모달 배경
+  'surface-alt':   #f1f1f3,   // 구분 섹션 배경
+  'text':          #18181b,   // 본문
+  'text-muted':    #5b5b66,   // 보조 텍스트 (bg 대비 4.5:1 이상)
+  'border':        #e4e4e7,
+  'primary':       #2f5bea,   // 포인트 (임시)
+  'primary-hover': #2448c4,
+  'on-primary':    #ffffff,   // primary 위 텍스트
+  'focus':         #2f5bea,
+);
+
+// ---------- Typography ----------
+$font-family: (
+  'base': ('Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif),
+  'mono': (ui-monospace, SFMono-Regular, Menlo, Consolas, monospace),
+);
+
+// 유동 타이포: clamp(최소, 선호, 최대)
+$font-size: (
+  'xs':      0.75rem,                               // 12
+  'sm':      0.875rem,                              // 14
+  'base':    1rem,                                  // 16
+  'lg':      1.125rem,                              // 18
+  'xl':      clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem),   // 20 → 24
+  '2xl':     clamp(1.5rem, 1.2rem + 1.2vw, 2rem),      // 24 → 32
+  '3xl':     clamp(1.875rem, 1.4rem + 2vw, 2.75rem),   // 30 → 44
+  'display': clamp(2.25rem, 1.5rem + 3.5vw, 4rem),     // 36 → 64 (Hero h1)
+);
+
+$font-weight: (
+  'regular':  400,
+  'medium':   500,
+  'semibold': 600,
+  'bold':     700,
+);
+
+$line-height: (
+  'tight':  1.25,
+  'snug':   1.4,
+  'base':   1.65,
+);
+
+$letter-spacing: (
+  'tight':  -0.02em,
+  'normal': 0,
+  'wide':   0.08em,   // 아이브로(영문 대문자)
+);
+
+// ---------- Spacing (4px 기반) ----------
+$space: (
+  '1':  0.25rem,   // 4
+  '2':  0.5rem,    // 8
+  '3':  0.75rem,   // 12
+  '4':  1rem,      // 16
+  '5':  1.5rem,    // 24
+  '6':  2rem,      // 32
+  '7':  3rem,      // 48
+  '8':  4rem,      // 64
+  '9':  6rem,      // 96
+  '10': 8rem,      // 128
+  'section': clamp(5rem, 3rem + 8vw, 10rem),  // 섹션 상하 여백 80 → 160
+);
+
+// ---------- Layout ----------
+$container: (
+  'max':    1200px,
+  'gutter': clamp(1.25rem, 0.5rem + 3vw, 2.5rem),
+);
+
+$header-height: (
+  'base':     72px,
+  'compact':  56px,  // 스크롤 후
+);
+
+// ---------- Shape ----------
+$radius: (
+  'sm':   6px,
+  'md':   12px,
+  'lg':   20px,
+  'pill': 999px,
+);
+
+$shadow: (
+  'sm': 0 1px 2px rgb(0 0 0 / 0.06),
+  'md': 0 6px 20px rgb(0 0 0 / 0.08),
+  'lg': 0 20px 50px rgb(0 0 0 / 0.12),
+);
+
+// ---------- Motion ----------
+$duration: (
+  'fast': 150ms,
+  'base': 250ms,
+  'slow': 600ms,
+);
+
+$easing: (
+  'out': cubic-bezier(0.22, 1, 0.36, 1),
+  'in-out': cubic-bezier(0.65, 0, 0.35, 1),
+);
+
+// ---------- Layer ----------
+$z-index: (
+  'base':   1,
+  'header': 100,
+  'modal':  1000,
+  'toast':  1100,
+);

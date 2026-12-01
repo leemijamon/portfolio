@@ -1,0 +1,10 @@
+// ==========================================================
+// S05 contact : 포부 · 연락 수단 · 메시지 폼
+// 블록: __vision(S05-1) / __channels(S05-2), __channel, __channel-label, __channel-value, __copy / __form(S05-3), __field, __field--full, __form-status
+// ==========================================================
+@use '../abstracts' as *;
+
+.contact__field {
+  display: grid;
+  gap: var(--space-2);
+}

@@ -1,0 +1,23 @@
+// ==========================================================
+// S01 hero : 한 문장 자기소개 · 핵심 수치 · CTA
+// 블록: __copy(S01-1), __eyebrow, __title, __subtitle / __stats(S01-2), __stat, __stat-value, __stat-label / __cta(S01-3) / __visual(S01-4)
+// ==========================================================
+@use '../abstracts' as *;
+
+.hero__eyebrow {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.hero__title {
+  font-size: var(--fs-display);
+}
+
+.hero__subtitle {
+  margin-top: var(--space-4);
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}

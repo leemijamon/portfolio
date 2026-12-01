@@ -1,0 +1,26 @@
+// ==========================================================
+// Utilities
+// ==========================================================
+@use '../abstracts' as *;
+
+.sr-only {
+  @include sr-only;
+}
+
+// 본문 바로가기: 평소 숨김, 키보드 포커스 시 노출
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: calc(var(--z-header) + 1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-text);
+  color: var(--color-surface);
+  font-weight: var(--fw-semibold);
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}

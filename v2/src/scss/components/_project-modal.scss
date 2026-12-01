@@ -1,0 +1,22 @@
+// ==========================================================
+// Component : 작업 상세 모달  .project-modal (<dialog>)
+// 블록: __content, __head, __type, __title, __close, __meta, __overview, __highlights, __gallery, __links
+// ==========================================================
+@use '../abstracts' as *;
+
+.project-modal {
+  width: min(960px, 100% - var(--space-6));
+  max-height: calc(100dvh - var(--space-7));
+  padding: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 0.5);
+  }
+}
+
+.project-modal__content {
+  padding: var(--space-6);
+}

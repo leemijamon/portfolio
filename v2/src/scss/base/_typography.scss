@@ -1,0 +1,44 @@
+// ==========================================================
+// Typography
+// ==========================================================
+@use '../abstracts' as *;
+
+body {
+  font-family: var(--font-base);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  word-break: keep-all; // 한글 단어 단위 줄바꿈
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  font-weight: var(--fw-bold);
+}
+
+strong {
+  font-weight: var(--fw-bold);
+}
+
+small {
+  font-size: var(--fs-sm);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  @include focus-ring;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}

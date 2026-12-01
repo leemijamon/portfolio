@@ -1,0 +1,12 @@
+// ==========================================================
+// S06 site-footer : 제작 안내 · 저작권
+// 블록: __inner, __made, __copy
+// ==========================================================
+@use '../abstracts' as *;
+
+.site-footer {
+  padding-block: var(--space-7);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}

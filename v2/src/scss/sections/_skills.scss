@@ -1,0 +1,18 @@
+// ==========================================================
+// S03 skills : 기술 4종 + 함께 써 본 도구
+// 블록: __list(S03-1) → .skill-card(__title, __desc, __tags) / __extra(S03-2), __extra-title, __extra-list
+// ==========================================================
+@use '../abstracts' as *;
+
+.skills__list {
+  display: grid;
+  gap: var(--space-5);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

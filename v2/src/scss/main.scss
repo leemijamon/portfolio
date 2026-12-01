@@ -1,0 +1,33 @@
+// ==========================================================
+// main.scss — 진입점 (순서 = 적용 우선순위)
+//   1. base       : CSS 변수, 리셋, 타이포, 유틸리티
+//   2. layout     : 컨테이너, S00 헤더, S06 푸터
+//   3. components : 버튼, 배지, 섹션 제목, 카드, 모달, 토스트
+//   4. sections   : S01 ~ S05
+// ==========================================================
+
+// 1. Base
+@use 'base/root';
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/utilities';
+
+// 2. Layout
+@use 'layout/container';
+@use 'layout/header';   // S00
+@use 'layout/footer';   // S06
+
+// 3. Components
+@use 'components/button';
+@use 'components/badge';
+@use 'components/section-head';
+@use 'components/project-card';
+@use 'components/project-modal';
+@use 'components/toast';
+
+// 4. Sections
+@use 'sections/hero';       // S01
+@use 'sections/about';      // S02
+@use 'sections/skills';     // S03
+@use 'sections/portfolio';  // S04
+@use 'sections/contact';    // S05

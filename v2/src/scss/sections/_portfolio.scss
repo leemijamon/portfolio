@@ -1,0 +1,24 @@
+// ==========================================================
+// S04 portfolio : 필터 · 대표작 · 작업 그리드 · 그 외 작업
+// 블록: __filter(S04-1), __filter-btn / __featured(S04-2) / __grid(S04-3) / __others(S04-4), __others-item, __others-year, __others-name, __others-role
+//       카드는 components/_project-card.scss, 모달은 components/_project-modal.scss
+// ==========================================================
+@use '../abstracts' as *;
+
+.portfolio__featured,
+.portfolio__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.portfolio__grid {
+  margin-top: var(--space-8);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

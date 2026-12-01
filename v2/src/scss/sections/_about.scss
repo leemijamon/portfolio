@@ -1,0 +1,10 @@
+// ==========================================================
+// S02 about : 간단한 자기소개 · 요약 카드 · 경력
+// 블록: __intro(S02-1) / __summary(S02-2), __summary-item / __career(S02-3), __career-item, __career-period, __career-company, __career-role
+// ==========================================================
+@use '../abstracts' as *;
+
+.about__intro {
+  max-width: 40em;
+  font-size: var(--fs-lg);
+}

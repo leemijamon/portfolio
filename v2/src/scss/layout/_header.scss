@@ -1,0 +1,49 @@
+// ==========================================================
+// S00 site-header : 고정 헤더 · 내비
+// 블록: __inner, __logo, __resume, __menu-btn / .site-nav (__list, __item, __link)
+// 상태: .is-scrolled (스크롤 후 축소), .is-open (모바일 메뉴 열림), .is-active (현재 메뉴)
+// ==========================================================
+@use '../abstracts' as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: var(--header-height);
+}
+
+.site-header__logo {
+  margin-right: auto;
+  font-weight: var(--fw-bold);
+}
+
+// 모바일: 메뉴 숨김(열기 동작은 JS 단계) / 태블릿 이상: 가로 메뉴
+.site-nav {
+  display: none;
+
+  @include mq(md) {
+    display: block;
+  }
+}
+
+.site-nav__list {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.site-header__menu-btn {
+  width: 44px;
+  height: 44px;
+
+  @include mq(md) {
+    display: none;
+  }
+}

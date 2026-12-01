@@ -1,0 +1,24 @@
+// ==========================================================
+// Layout : 공통 컨테이너 · 섹션 여백
+// ==========================================================
+@use '../abstracts' as *;
+
+// 각 섹션의 __inner 가 공통 컨테이너 역할
+.site-header__inner,
+.site-footer__inner,
+.hero__inner,
+.about__inner,
+.skills__inner,
+.portfolio__inner,
+.contact__inner {
+  @include container;
+}
+
+// 섹션 상하 여백
+.hero,
+.about,
+.skills,
+.portfolio,
+.contact {
+  padding-block: var(--space-section);
+}

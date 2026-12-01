@@ -1,0 +1,37 @@
+// ==========================================================
+// :root — 토큰 맵을 CSS 변수로 출력
+// 예) $colors('primary') → --color-primary
+// ==========================================================
+@use 'sass:map';
+@use '../abstracts' as *;
+
+@mixin emit($prefix, $map) {
+  @each $key, $value in $map {
+    --#{$prefix}-#{$key}: #{$value};
+  }
+}
+
+:root {
+  @include emit('color', $colors);
+  @include emit('fs', $font-size);
+  @include emit('fw', $font-weight);
+  @include emit('lh', $line-height);
+  @include emit('ls', $letter-spacing);
+  @include emit('space', $space);
+  @include emit('radius', $radius);
+  @include emit('shadow', $shadow);
+  @include emit('duration', $duration);
+  @include emit('ease', $easing);
+  @include emit('z', $z-index);
+
+  --font-base: #{map.get($font-family, 'base')};
+  --font-mono: #{map.get($font-family, 'mono')};
+
+  --container-max: #{map.get($container, 'max')};
+  --container-gutter: #{map.get($container, 'gutter')};
+
+  --header-height: #{map.get($header-height, 'base')};
+  --header-height-compact: #{map.get($header-height, 'compact')};
+
+  color-scheme: light;
+}

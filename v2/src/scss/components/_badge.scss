@@ -1,0 +1,15 @@
+// ==========================================================
+// Component : 역할 배지  .badge
+// (예: 디자인 / 퍼블리싱 / 유지보수·운영)
+// ==========================================================
+@use '../abstracts' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-alt);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
