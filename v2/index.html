@@ -106,8 +106,19 @@
 				<a class="btn btn--secondary" href="#">이력서 받기</a>
 			</div>
 
-			<!-- S01-4 hero-visual : 대표작 기기 목업 (이미지는 다음 단계) -->
-			<div class="hero__visual" id="hero-visual" aria-hidden="true"></div>
+			<!-- S01-4 hero-visual : 일러스트 + 모션 (조각 위치는 _hero-visual.scss) -->
+			<div class="hero__visual" id="hero-visual">
+				<img class="hero-visual__base" src="./src/assets/img/hero/hero-base.png" width="1402" height="1122" alt="책상에서 코드와 디자인 화면이 띄워진 모니터를 보며 작업하는 사람 일러스트">
+				<div class="hero-visual__layers" aria-hidden="true">
+					<!-- 손: 바탕 그림의 손 자리는 채워져 있어 손 조각만 움직임 -->
+					<img class="hero-visual__hand hero-visual__hand--key hero-visual__hand--move" src="./src/assets/img/hero/hand-key.png" alt="">
+					<img class="hero-visual__hand hero-visual__hand--mouse hero-visual__hand--move" src="./src/assets/img/hero/hand-mouse.png" alt="">
+					<img class="hero-visual__steam" src="./src/assets/img/hero/steam.png" alt="">
+					<img class="hero-visual__bubble hero-visual__bubble--cursor" src="./src/assets/img/hero/bubble-cursor.png" alt="">
+					<img class="hero-visual__bubble hero-visual__bubble--pen" src="./src/assets/img/hero/bubble-pen.png" alt="">
+					<img class="hero-visual__bubble hero-visual__bubble--code" src="./src/assets/img/hero/bubble-code.png" alt="">
+				</div>
+			</div>
 
 		</div>
 	</section>
@@ -548,5 +559,6 @@
 </footer>
 <!-- // S06 site-footer -->
 
+<script type="module" src="./src/js/main.js"></script>
 </body>
 </html>

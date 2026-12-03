@@ -1,0 +1,152 @@
+// ==========================================================
+// S01-4 hero-visual : 히어로 일러스트 모션
+//   - 바탕(hero-base) 위에 조각 PNG를 원래 자리에 겹침
+//   - 좌표는 hero-base.png(1402 × 1122) 기준 px → % 로 변환
+//   - 말풍선: 위아래 ±4px 둥실 (3~4초, 세 개 타이밍 다르게)
+//   - 김: 천천히 피어올랐다 사라짐 반복
+//   - 손: 키보드 손 → 마우스 손 번갈아 손목 기준 회전 (겹치지 않음)
+//   - 화면 밖이면 .is-paused 로 정지(main.js), 동작 줄이기 설정이면 모션 없음
+// ==========================================================
+@use 'sass:math';
+@use '../abstracts' as *;
+
+$base-w: 1402;
+$base-h: 1122;
+$loop: 5s; // 손 모션 한 주기
+
+// 원본 좌표(x, y, 너비)를 바탕 기준 %로 배치
+@mixin place($x, $y, $w) {
+  position: absolute;
+  left: math.percentage(math.div($x, $base-w));
+  top: math.percentage(math.div($y, $base-h));
+  width: math.percentage(math.div($w, $base-w));
+  height: auto;
+}
+
+.hero__visual {
+  position: relative;
+  width: min(100%, 640px);
+}
+
+.hero-visual__base {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-visual__layers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  img {
+    max-width: none;
+  }
+}
+
+// ---------- 손 ----------
+// 회전축 = 손목(조각 왼쪽 끝, 소매와 만나는 지점) → 손목은 제자리, 손끝만 움직임
+.hero-visual__hand--key {
+  @include place(641, 584, 73);
+  transform-origin: 0 math.percentage(math.div(31, 52));
+}
+
+.hero-visual__hand--mouse {
+  @include place(718, 623, 213);
+  transform-origin: 0 math.percentage(math.div(86, 114));
+}
+
+// ---------- 김 ----------
+.hero-visual__steam {
+  @include place(1046, 498, 72);
+}
+
+// ---------- 말풍선 ----------
+.hero-visual__bubble--cursor {
+  @include place(443, 92, 250);
+}
+
+.hero-visual__bubble--pen {
+  @include place(735, 31, 250);
+}
+
+.hero-visual__bubble--code {
+  @include place(737, 71, 516);
+}
+
+// ---------- 모션 ----------
+@include motion-safe {
+  // 키보드 손: 손목 기준 ±5° 까딱(손끝 원본 약 6px), 딱딱 끊어서 = 손그림 느낌
+  .hero-visual__hand--key {
+    animation: hero-hand-key $loop steps(1, end) infinite;
+  }
+
+  // 마우스 손: 키보드 손이 쉬는 동안 팔꿈치(소매 끝) 기준 ±2° (마우스 쪽 원본 약 7px)
+  .hero-visual__hand--mouse {
+    animation: hero-hand-mouse $loop ease-in-out infinite;
+  }
+
+  .hero-visual__steam {
+    animation: hero-steam 4.8s ease-in-out infinite;
+  }
+
+  .hero-visual__bubble {
+    animation: hero-bubble 3.6s ease-in-out infinite alternate;
+  }
+
+  .hero-visual__bubble--cursor {
+    animation-duration: 3.4s;
+  }
+
+  .hero-visual__bubble--pen {
+    animation-duration: 3.9s;
+    animation-delay: -1.3s;
+  }
+
+  .hero-visual__bubble--code {
+    animation-duration: 3.6s;
+    animation-delay: -2.4s;
+  }
+
+  .hero__visual.is-paused * {
+    animation-play-state: paused;
+  }
+}
+
+// 회전 각도 (손끝 이동량 ≈ 조각 길이 × 각도)
+$key-deg: 5deg;
+$mouse-deg: 2deg;
+
+// 0 ~ 37% 키보드 손, 48 ~ 84% 마우스 손, 나머지 쉼
+@keyframes hero-hand-key {
+  0%   { transform: rotate(0); }
+  5%   { transform: rotate(-$key-deg); }
+  11%  { transform: rotate(0); }
+  15%  { transform: rotate($key-deg); }
+  22%  { transform: rotate(0); }
+  27%  { transform: rotate(-$key-deg); }
+  31%  { transform: rotate($key-deg); }
+  37%  { transform: rotate(0); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes hero-hand-mouse {
+  0%, 48%   { transform: rotate(0); }
+  56%, 64%  { transform: rotate(-$mouse-deg); }
+  72%       { transform: rotate(0); }
+  76%, 79%  { transform: rotate($mouse-deg); }
+  84%, 100% { transform: rotate(0); }
+}
+
+@keyframes hero-steam {
+  0%   { opacity: 0; transform: translateY(10%); }
+  35%  { opacity: 1; }
+  70%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-10%); }
+}
+
+// 화면 기준 위아래 합쳐 8px
+@keyframes hero-bubble {
+  from { transform: translateY(4px); }
+  to   { transform: translateY(-4px); }
+}
