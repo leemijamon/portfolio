@@ -25,7 +25,21 @@ $loop: 5s; // 손 모션 한 주기
 
 .hero__visual {
   position: relative;
+  isolation: isolate;
   width: min(100%, 640px);
+  justify-self: center;
+
+  // 배경 도형 (Figma: 600 × 430, 일러스트 상자 기준 x 22 · y 54)
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: math.percentage(math.div(22, 640));
+    top: math.percentage(math.div(54, 512));
+    width: math.percentage(math.div(600, 640));
+    height: math.percentage(math.div(430, 512));
+    background: url('../../assets/img/hero/visual-bg.svg') center / 100% 100% no-repeat;
+  }
 }
 
 .hero-visual__base {

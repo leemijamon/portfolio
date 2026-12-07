@@ -1,27 +1,59 @@
+@use 'sass:map';
+
 // ==========================================================
 // Design Tokens
 // - SCSS 맵으로 정의하고 base/_root.scss 에서 CSS 변수로 내보낸다.
 // - 컴포넌트·섹션에서는 CSS 변수(var(--color-primary))를 쓴다.
-// - 색상 값은 임시(무채색 + 포인트 1색). Figma 시안 확정 후 이 파일만 교체.
+// - 색상: v2 팔레트(일러스트 기준, 임시). 디자인 가이드 확정 후 값만 다시 맞춘다.
+//   Figma 「Guide v2 / 일러스트 기준 톤」 참고
 // ==========================================================
 
-// ---------- Color ----------
+// ---------- Color : 팔레트 ----------
+$palette: (
+  'cream':       #FBF6EE,
+  'cream-soft':  #FFFDF9,
+  'cream-deep':  #F3EBDD,
+  'ink':         #2F2B28,
+  'muted':       #6B625B,
+  'line':        #E4D9C8,
+  'blue-100':    #E3EBF5,
+  'blue-600':    #4F6B98,
+  'blue-700':    #415A82,   // blue-600 hover
+  'sage-100':    #E6EADB,
+  'sage-400':    #9DAA85,   // 히어로 소개 점
+  'sage-700':    #5E6B4A,
+  'apricot-100': #FBE6DB,
+  'apricot-700': #9A5B43,
+  'butter':      #F4D47F,
+  'butter-deep': #E9B949,   // 인사말 옆 반짝이
+);
+
+// ---------- Color : 용도 (컴포넌트·섹션은 이 이름을 쓴다) ----------
 $colors: (
-  'bg':            #fafafa,   // 페이지 배경
-  'surface':       #ffffff,   // 카드·모달 배경
-  'surface-alt':   #f1f1f3,   // 구분 섹션 배경
-  'text':          #18181b,   // 본문
-  'text-muted':    #5b5b66,   // 보조 텍스트 (bg 대비 4.5:1 이상)
-  'border':        #e4e4e7,
-  'primary':       #2f5bea,   // 포인트 (임시)
-  'primary-hover': #2448c4,
-  'on-primary':    #ffffff,   // primary 위 텍스트
-  'focus':         #2f5bea,
+  'bg':            map.get($palette, 'cream'),       // 페이지 배경
+  'surface':       map.get($palette, 'cream-soft'),  // 카드·모달 배경
+  'surface-alt':   map.get($palette, 'cream-deep'),  // 보조 배경
+  'text':          map.get($palette, 'ink'),         // 제목·본문·버튼 외곽선
+  'text-muted':    map.get($palette, 'muted'),       // 보조 텍스트 (bg 대비 5.4:1)
+  'border':        map.get($palette, 'line'),        // 카드 테두리·구분선
+  'primary':       map.get($palette, 'blue-600'),    // 주 버튼·링크
+  'primary-hover': map.get($palette, 'blue-700'),
+  'on-primary':    #ffffff,                          // primary 위 텍스트
+  'focus':         map.get($palette, 'blue-600'),
+  'tint-blue':     map.get($palette, 'blue-100'),    // 썸네일 배경·연한 면
+  'tint-sage':     map.get($palette, 'sage-100'),    // 역할 배지 배경
+  'sage':          map.get($palette, 'sage-700'),    // 역할 배지 글자
+  'sage-soft':     map.get($palette, 'sage-400'),
+  'tint-apricot':  map.get($palette, 'apricot-100'), // 포인트 면 (소량)
+  'apricot':       map.get($palette, 'apricot-700'),
+  'butter':        map.get($palette, 'butter'),      // 상태 라벨·반짝이 (소량)
+  'butter-deep':   map.get($palette, 'butter-deep'),
 );
 
 // ---------- Typography ----------
 $font-family: (
   'base': ('Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif),
+  'hand': ('Gaegu', 'Pretendard Variable', Pretendard, cursive),  // 인사말·대표작 라벨·메모 제목에만
   'mono': (ui-monospace, SFMono-Regular, Menlo, Consolas, monospace),
 );
 
@@ -34,7 +66,7 @@ $font-size: (
   'xl':      clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem),   // 20 → 24
   '2xl':     clamp(1.5rem, 1.2rem + 1.2vw, 2rem),      // 24 → 32
   '3xl':     clamp(1.875rem, 1.4rem + 2vw, 2.75rem),   // 30 → 44
-  'display': clamp(2.25rem, 1.5rem + 3.5vw, 4rem),     // 36 → 64 (Hero h1)
+  'display': clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem),  // 36 → 60 (Hero h1)
 );
 
 $font-weight: (
@@ -78,7 +110,8 @@ $container: (
 );
 
 $header-height: (
-  'base':     72px,
+  'base':     64px,  // 모바일
+  'desktop':  80px,  // md 이상
   'compact':  56px,  // 스크롤 후
 );
 

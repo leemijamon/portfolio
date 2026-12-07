@@ -26,6 +26,7 @@
 
   --font-base: #{map.get($font-family, 'base')};
   --font-mono: #{map.get($font-family, 'mono')};
+  --font-hand: #{map.get($font-family, 'hand')};
 
   --container-max: #{map.get($container, 'max')};
   --container-gutter: #{map.get($container, 'gutter')};
@@ -34,4 +35,8 @@
   --header-height-compact: #{map.get($header-height, 'compact')};
 
   color-scheme: light;
+
+  @include mq(md) {
+    --header-height: #{map.get($header-height, 'desktop')};
+  }
 }

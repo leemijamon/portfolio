@@ -22,7 +22,12 @@
 
 .site-header__logo {
   margin-right: auto;
+  font-size: 1.125rem; // 18
   font-weight: var(--fw-bold);
+
+  @include mq(md) {
+    font-size: 1.25rem; // 20
+  }
 }
 
 // 모바일: 메뉴 숨김(열기 동작은 JS 단계) / 태블릿 이상: 가로 메뉴
@@ -37,6 +42,26 @@
 .site-nav__list {
   display: flex;
   gap: var(--space-5);
+
+  @include mq(lg) {
+    gap: var(--space-6);
+  }
+}
+
+.site-nav__link {
+  font-size: 0.9375rem; // 15
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+
+  @include hover {
+    color: var(--color-text);
+  }
+
+  &.is-active {
+    font-weight: var(--fw-bold);
+    color: var(--color-text);
+  }
 }
 
 .site-header__menu-btn {
