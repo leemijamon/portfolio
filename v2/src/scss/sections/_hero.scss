@@ -32,7 +32,12 @@
     column-gap: var(--space-5);
   }
 
+  // 1024 ~ 1279: 일러스트도 비율로 줄여 글 칸을 확보 (640 고정이면 글 칸이 267px까지 좁아짐)
   @include mq(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  @include mq(xl) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
   }
 }
@@ -40,6 +45,7 @@
 // ---------- S01-1 copy ----------
 .hero__copy {
   position: relative;
+  container-type: inline-size; // 제목 크기를 글 칸 폭 기준으로(cqi)
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -69,8 +75,16 @@
   background-color: currentColor;
 }
 
-.hero__greeting.is-typing .hero__caret {
-  animation: hero-caret 0.8s steps(1, end) infinite;
+// 커서: 타이핑 중에는 켜진 채로(실제 입력 커서처럼), 끝난 뒤에는 계속 깜빡임
+// 동작 줄이기 설정이면 깜빡이지 않고 켜진 채로 둠
+@include motion-safe {
+  .hero__caret {
+    animation: hero-caret 1s steps(1, end) infinite;
+  }
+
+  .hero__greeting.is-typing .hero__caret {
+    animation: none;
+  }
 }
 
 .hero__greeting-spark {
@@ -84,7 +98,9 @@
 }
 
 .hero__title {
-  font-size: var(--fs-display);
+  // 가장 긴 줄 "직접 퍼블리싱합니다."가 약 8.4em → 글 칸 폭의 11%면 칸 안에 들어감
+  // 화면 폭 기준 크기(--fs-display)와 글 칸 기준(11cqi) 중 작은 값, 36px ~ 60px
+  font-size: clamp(2.25rem, min(11cqi, 1.5rem + 3.2vw), 3.75rem);
   line-height: 1.3;
   letter-spacing: -0.025em;
 }

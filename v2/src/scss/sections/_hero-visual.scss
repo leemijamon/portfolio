@@ -60,9 +60,16 @@ $loop: 5s; // 손 모션 한 주기
 
 // ---------- 손 ----------
 // 회전축 = 손목(조각 왼쪽 끝, 소매와 만나는 지점) → 손목은 제자리, 손끝만 움직임
+// 키보드 손: hand-key-wrist.png(83 × 52) = 원래 손 + 왼쪽으로 10px 이어 그린 손목
+// 회전축은 원래 손목 자리(조각 왼쪽에서 10px, 위에서 31px)
 .hero-visual__hand--key {
-  @include place(641, 584, 73);
-  transform-origin: 0 math.percentage(math.div(31, 52));
+  @include place(631, 584, 83);
+  transform-origin: math.percentage(math.div(10, 83)) math.percentage(math.div(31, 52));
+}
+
+// 소매 조각(112 × 132): 손 위에 덮어서 손목이 소매 안으로 들어가 보이게 함 (움직이지 않음)
+.hero-visual__sleeve--key {
+  @include place(560, 540, 112);
 }
 
 .hero-visual__hand--mouse {
