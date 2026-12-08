@@ -1,10 +1,127 @@
 // ==========================================================
 // S02 about : 간단한 자기소개 · 요약 카드 · 경력
-// 블록: __intro(S02-1) / __summary(S02-2), __summary-item / __career(S02-3), __career-item, __career-period, __career-company, __career-role
+// 블록: __intro(S02-1) / __summary(S02-2), __summary-item
+//       __career(S02-3), __career-item(--edu), __career-period, __career-company, __career-role, __career-work, __career-works
+// ※ About Figma 시안 전 — 내용이 읽히는 정도의 기본 배치만. 시안 확정 후 다시 스타일링
 // ==========================================================
 @use '../abstracts' as *;
 
+.about__inner {
+  display: grid;
+  gap: var(--space-7);
+}
+
 .about__intro {
+  display: grid;
+  gap: var(--space-3);
   max-width: 40em;
   font-size: var(--fs-lg);
+}
+
+// ---------- S02-2 요약 카드 ----------
+.about__summary {
+  display: grid;
+  gap: var(--space-3);
+
+  @include mq(md) {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  }
+}
+
+.about__summary-item {
+  padding: var(--space-5);
+  border: 1.5px solid var(--color-border);
+  border-radius: 20px;
+  background-color: var(--color-surface);
+
+  dt {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    margin-top: var(--space-1);
+    font-weight: var(--fw-semibold);
+  }
+}
+
+// ---------- S02-3 경력 타임라인 ----------
+.about__career {
+  display: grid;
+  border-top: 1.5px solid var(--color-border);
+}
+
+.about__career-item {
+  display: grid;
+  gap: var(--space-1) var(--space-5);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+
+  @include mq(md) {
+    grid-template-columns: 11em minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+}
+
+.about__career-period {
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.about__career-company {
+  font-weight: var(--fw-bold);
+
+  small {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
+    color: var(--color-text-muted);
+  }
+}
+
+.about__career-role {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.about__career-work,
+.about__career-works {
+  @include mq(md) {
+    grid-column: 2 / -1;
+  }
+}
+
+.about__career-work {
+  color: var(--color-text);
+}
+
+.about__career-works {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+
+  li {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: var(--fs-xs);
+    background-color: var(--color-tint-sage);
+    color: var(--color-sage);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+// 교육 기간: 회사 경력과 구분되게 한 단계 약하게
+.about__career-item--edu {
+  border-bottom-style: dashed;
+
+  .about__career-company {
+    font-weight: var(--fw-medium);
+    color: var(--color-text-muted);
+  }
 }

@@ -170,6 +170,21 @@
   stroke-linejoin: round;
 }
 
+// 스크롤 유도: 화살표가 아래로 툭 내려갔다 올라옴(1.8초 주기), 마우스를 올리면 파란색
+.hero__scroll {
+  transition: color 0.2s ease;
+
+  @include hover {
+    color: var(--color-primary);
+  }
+}
+
+@include motion-safe {
+  .hero__scroll-arrow {
+    animation: hero-scroll-nudge 1.8s ease-in-out infinite;
+  }
+}
+
 // ---------- 손그림 장식 ----------
 .hero-doodle {
   position: absolute;
@@ -248,4 +263,10 @@
 
 @keyframes hero-caret {
   50% { opacity: 0; }
+}
+
+// 0~35% 내려감 → 35~60% 제자리로 → 나머지 쉼 (계속 움직이지 않아 덜 산만함)
+@keyframes hero-scroll-nudge {
+  0%, 60%, 100% { transform: translateY(0); opacity: 1; }
+  35%           { transform: translateY(8px); opacity: 0.55; }
 }

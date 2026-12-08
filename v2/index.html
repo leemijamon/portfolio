@@ -168,44 +168,78 @@
 				<h2 class="section-head__title" id="about-title">디자이너로 시작해, 직접 만드는 사람이 되었습니다</h2>
 			</header>
 
-			<!-- S02-1 about-intro : 자기소개 3~4문장 -->
+			<!-- S02-1 about-intro : 자기소개 (이력서 2026-12-08 기준, 사실만) -->
 			<div class="about__intro" id="about-intro">
-				<p>웹디자이너로 일을 시작했습니다. 제가 그린 화면을 디자인에서 멈추지 않고 직접 구현하고 싶어 퍼블리싱을 익혔습니다.</p>
-				<p>지금은 시안 작업부터 반응형 퍼블리싱, 오픈 후 운영까지 한 흐름으로 책임지는 12년차입니다.</p>
+				<p>오픈마켓 상품 상세페이지를 만드는 웹디자이너로 일을 시작했습니다. 제가 만든 화면을 직접 구현하고 싶어 HTML·CSS를 독학하고, 교육 과정에서 체계적으로 익혔습니다.</p>
+				<p>이후 재활기기 관리자 페이지, 광고 플랫폼과 복지몰, 통신사 다이렉트몰, 제약회사 쇼핑몰까지 디자인부터 퍼블리싱, 운영을 함께 맡아 왔습니다.</p>
 			</div>
 
-			<!-- S02-2 about-summary : 요약 카드 -->
+			<!-- S02-2 about-summary : 요약 카드 (주요 도구는 S03 Skills에서) -->
 			<dl class="about__summary" id="about-summary">
 				<div class="about__summary-item">
 					<dt>경력</dt>
-					<dd>12년</dd>
+					<dd>12년+</dd>
 				</div>
 				<div class="about__summary-item">
 					<dt>주요 업종</dt>
-					<dd>쇼핑몰 · 기업 홈페이지 · 통신 서비스 · 기관</dd>
+					<dd>쇼핑몰·오픈마켓 · 복지몰·광고 플랫폼 · 통신사 다이렉트몰 · 기업 홈페이지 · 공공기관 쇼핑몰</dd>
 				</div>
 				<div class="about__summary-item">
 					<dt>작업 범위</dt>
-					<dd>기획 참여 · UI 디자인 · 반응형 퍼블리싱 · 유지보수</dd>
+					<dd>상세페이지·배너 디자인 · 관리자 페이지 · 반응형 퍼블리싱 · 유지보수</dd>
 				</div>
 			</dl>
 
-			<!-- S02-3 about-career : 경력 타임라인 (선택, 3~4줄) -->
+			<!-- S02-3 about-career : 경력 타임라인 (최신순)
+			     - 연봉·나이·연락처·주소·학점은 넣지 않음 (채용 플랫폼 이력서에만)
+			     - __career-works : 이 회사에서 만든 작업물. 카드가 있으면 #project-* 로 연결 -->
 			<ol class="about__career" id="about-career" aria-label="경력">
 				<li class="about__career-item">
-					<span class="about__career-period">0000 – 0000</span>
-					<span class="about__career-company">회사명</span>
-					<span class="about__career-role">역할</span>
+					<span class="about__career-period"><time datetime="2025-01">2025.01</time> – 현재</span>
+					<span class="about__career-company">주식회사 진군</span>
+					<span class="about__career-role">웹퍼블리셔 · 대리</span>
+					<p class="about__career-work">소조몰(신일제약)·복지몰 제작·운영, 상품 배너 디자인</p>
+					<ul class="about__career-works" aria-label="관련 작업">
+						<li><a href="#project-sozomall">소조몰</a></li>
+						<li>제이케이 복지몰</li>
+					</ul>
 				</li>
 				<li class="about__career-item">
-					<span class="about__career-period">0000 – 0000</span>
-					<span class="about__career-company">회사명</span>
-					<span class="about__career-role">역할</span>
+					<span class="about__career-period"><time datetime="2021-09">2021.09</time> – <time datetime="2024-09">2024.09</time></span>
+					<span class="about__career-company">에스프리즘 <small>(LG U+ 협력업체)</small></span>
+					<span class="about__career-role">웹퍼블리셔 · 대리</span>
+					<p class="about__career-work">LG U+ 알뜰모바일 다이렉트몰·홈페이지·제휴몰 유지보수</p>
+					<ul class="about__career-works" aria-label="관련 작업">
+						<li><a href="#project-uplus-umobile">LG U+ 유모바일</a></li>
+					</ul>
 				</li>
 				<li class="about__career-item">
-					<span class="about__career-period">0000 – 0000</span>
-					<span class="about__career-company">회사명</span>
-					<span class="about__career-role">역할</span>
+					<span class="about__career-period"><time datetime="2019-06">2019.06</time> – <time datetime="2021-08">2021.08</time></span>
+					<span class="about__career-company">우리원넷</span>
+					<span class="about__career-role">웹퍼블리셔 · 대리</span>
+					<p class="about__career-work">광고 플랫폼·복지몰 제작·운영, 상품 배너 디자인</p>
+					<ul class="about__career-works" aria-label="관련 작업">
+						<li><a href="#project-oorione">OORIONE</a></li>
+						<li><a href="#project-reward-mall">리워드몰</a></li>
+						<li><a href="#project-chack3">착착착</a></li>
+					</ul>
+				</li>
+				<li class="about__career-item">
+					<span class="about__career-period"><time datetime="2016-07">2016.07</time> – <time datetime="2019-01">2019.01</time></span>
+					<span class="about__career-company">(주)유인케어</span>
+					<span class="about__career-role">웹퍼블리셔 · 주임연구원</span>
+					<p class="about__career-work">회사 홈페이지·제품 소개 페이지, 키넥트 기반 재활기기 관리자 페이지 제작·유지보수</p>
+				</li>
+				<li class="about__career-item about__career-item--edu">
+					<span class="about__career-period"><time datetime="2015-03">2015.03</time> – <time datetime="2016-06">2016.06</time></span>
+					<span class="about__career-company">웹 퍼블리싱 교육</span>
+					<span class="about__career-role">HTML5 · CSS3 · jQuery</span>
+				</li>
+				<li class="about__career-item">
+					<span class="about__career-period"><time datetime="2012-09">2012.09</time> – <time datetime="2015-02">2015.02</time></span>
+					<span class="about__career-company">아비텍</span>
+					<span class="about__career-role">웹디자이너 · 대리</span>
+					<p class="about__career-work">해외구매대행 상품 상세페이지(스마트스토어·G마켓), 회사 홈페이지 관리</p>
 				</li>
 			</ol>
 
