@@ -1,0 +1,597 @@
+/* ==========================================================
+   테스트 시안 : 걸어온 길 (My Career Journey)
+   - 색·글꼴은 본 사이트 토큰(_tokens.scss)과 같은 값
+   - 블록: .cj  __head / __road / __path(-base, -done, -dash) / __list / __stop(--right, --left, --edu, --next)
+           __marker / __period / __body / __company / __role / __desc / __tags / __illust / __spark / __walker
+   - 상태(JS): .js(html) · .is-ready · .is-walking · .is-left(캐릭터 왼쪽 보기)
+               .is-visible(글 나타남) · .is-passed(지나온 정거장) · .is-current(지금 정거장) · .is-arrived(도착)
+   ========================================================== */
+
+:root {
+  --cream: #FBF6EE;
+  --surface: #FFFDF9;
+  --cream-deep: #F3EBDD;
+  --ink: #2F2B28;
+  --muted: #6B625B;
+  --line: #E4D9C8;
+  --blue-100: #E3EBF5;
+  --blue-600: #4F6B98;
+  --sage-100: #E6EADB;
+  --sage-400: #9DAA85;
+  --sage-700: #5E6B4A;
+  --butter: #F4D47F;
+
+  --road: #EADFCB;        /* 아직 안 간 길 */
+  --road-done: #D9C7A5;   /* 지나온 길 (조금 더 진하게) */
+  --marker-idle: #CBBDA6;
+
+  --font-base: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-hand: 'Gaegu', 'Pretendard Variable', Pretendard, cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  color: var(--ink);
+  background-color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+h2, h3, p, ol, ul, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+
+/* ---------- 테스트용 안내·빈자리 ---------- */
+.lab-note {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 10px 20px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--surface);
+  background-color: var(--blue-600);
+}
+
+.lab-placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  min-height: 70vh;
+  margin: 24px 20px;
+  border: 1.5px dashed var(--line);
+  border-radius: 24px;
+  color: var(--muted);
+  text-align: center;
+
+  p { font-weight: 600; }
+  span { font-size: 13px; }
+}
+
+.lab-placeholder__arrow {
+  width: 14px;
+  height: 22px;
+  margin-top: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lab-placeholder--end { min-height: 80vh; }
+
+.lab-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  font-size: 12.5px;
+  background-color: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+
+  label { display: grid; gap: 4px; }
+  input[type='range'] { width: 150px; accent-color: var(--blue-600); }
+}
+
+.lab-panel__title { font-weight: 700; cursor: pointer; }
+.lab-panel[open] .lab-panel__title { margin-bottom: 4px; }
+.lab-panel__check { display: flex !important; align-items: center; gap: 6px; }
+
+/* ==========================================================
+   걸어온 길
+   ========================================================== */
+.cj {
+  --sw: 70px;          /* 길이 좌우로 휘는 폭 (정거장이 가운데에서 떨어진 거리) */
+  --gap: 60px;         /* 정거장 점 ↔ 글 사이 */
+  --marker: 46px;
+  --road-w: 30px;
+  --walker-h: 112px;   /* 캐릭터 전신 높이 (PC 80~120) */
+
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 120px 20px 60px;
+}
+
+.cj__head {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.cj__title {
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cj__sub,
+.cj__legend {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cj__legend { font-size: 13px; }
+
+/* ---------- 길 ---------- */
+.cj__road {
+  position: relative;
+}
+
+.cj__path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+.cj__path-base { stroke: var(--road); stroke-width: var(--road-w); }
+.cj__path-done { stroke: var(--road-done); stroke-width: var(--road-w); }
+.cj__path-dash { stroke: var(--surface); stroke-width: 2; stroke-dasharray: 10 12; }
+
+/* ---------- 정거장 ---------- */
+.cj__list {
+  position: relative;
+  z-index: 1;
+}
+
+.cj__stop {
+  position: relative;
+  min-height: 230px;
+}
+
+/* 점: 글이 있는 쪽으로 --sw 만큼 (캐릭터가 글 위를 지나가지 않게) */
+.cj__marker {
+  position: absolute;
+  top: 0;
+  left: calc(50% + var(--sw) - var(--marker) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border: 2px solid var(--marker-idle);
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background-color: var(--surface);
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.cj__stop--left .cj__marker { left: calc(50% - var(--sw) - var(--marker) / 2); }
+
+/* 기간 배지: 글 반대편, 길 가까이 */
+.cj__period {
+  position: absolute;
+  top: calc(var(--marker) / 2);
+  right: calc(50% - 10px);
+  transform: translateY(-50%);
+  padding: 8px 16px;
+  border: 1.2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background-color: var(--tone);
+  box-shadow: 0 4px 0 var(--tone-deep);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.cj__stop--left .cj__period { right: auto; left: calc(50% - 10px); }
+
+/* 글 */
+.cj__body {
+  display: grid;
+  gap: 6px;
+  width: min(470px, calc(50% - var(--sw) - var(--gap)));
+  margin-left: calc(50% + var(--sw) + var(--gap));
+  padding-top: 6px;
+}
+
+.cj__stop--left .cj__body {
+  margin-right: calc(50% + var(--sw) + var(--gap));
+  margin-left: auto;
+  text-align: right;
+
+  .cj__tags { justify-content: flex-end; }
+}
+
+.cj__company {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  small {
+    margin-left: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+}
+
+.cj__role {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.cj__desc {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.cj__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+
+  li {
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    background-color: var(--tone);
+  }
+}
+
+/* 교육: 쉬어 가는 정거장 */
+.cj__stop--edu {
+  .cj__marker { border-style: dashed; border-color: var(--sage-400); font-family: var(--font-hand); font-size: 20px; color: var(--sage-700); }
+  .cj__company { color: var(--sage-700); }
+}
+
+/* 다음 정거장 */
+.cj__stop--next {
+  min-height: 0;
+
+  .cj__marker { border-style: dashed; border-color: var(--blue-600); font-size: 18px; color: var(--blue-600); background-color: var(--blue-100); }
+  .cj__company {
+    position: relative;
+    justify-self: start;
+    font-family: var(--font-hand);
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--blue-600);
+  }
+}
+
+/* 도착하면 제목 밑에 손그림 밑줄이 그려짐 */
+.cj__stop--next .cj__company::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5c14-5 24 3 38-1s24-4 38 0 26 2 40-2' fill='none' stroke='%23F4D47F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s ease 0.2s;
+}
+
+.cj.is-arrived .cj__stop--next .cj__company::after { clip-path: inset(0 0 0 0); }
+
+.cj__spark {
+  position: absolute;
+  width: 22px;
+  aspect-ratio: 1;
+  background-color: var(--butter);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0.45;
+  transform: scale(0.8);
+}
+
+.cj__spark--1 { top: -26px; left: calc(50% + var(--sw) + var(--gap) + 200px); }
+.cj__spark--2 { top: 4px; left: calc(50% + var(--sw) + var(--gap) + 232px); width: 14px; }
+.cj__spark--3 { top: 46px; left: calc(50% + var(--sw) + var(--gap) + 190px); width: 10px; }
+
+.cj.is-arrived .cj__spark { animation: cj-twinkle 1.8s ease-in-out infinite; }
+.cj.is-arrived .cj__spark--2 { animation-delay: 0.4s; }
+.cj.is-arrived .cj__spark--3 { animation-delay: 0.8s; }
+
+/* ---------- 미니 일러스트 (주요 전환점 3곳, 넓은 화면의 빈 여백에만) ----------
+   이미지(1024 정사각, 투명 여백 포함): src/assets/img/about/mini-illustration01~03.png */
+.cj__illust {
+  position: absolute;
+  top: -70px;
+  left: -10px;
+  display: none;
+  width: 230px;
+  opacity: 0.35;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  img { display: block; width: 100%; height: auto; }
+}
+
+.cj__stop--left .cj__illust { right: -10px; left: auto; }
+
+/* 캐릭터가 다가오면 글과 함께 선명해짐 */
+.cj__stop.is-visible .cj__illust,
+html:not(.js) .cj__illust { opacity: 1; transform: none; }
+
+@media (min-width: 1100px) {
+  .cj__illust { display: block; }
+}
+
+/* ---------- 배경 장식 (캐릭터 영역과 같은 점 · 반짝이 · 물결선) ----------
+   - 보조 역할만: 작게, 흐리게, 글·길·캐릭터가 지나는 가운데 띠(±110px)는 피해서
+   - 정거장(li) 기준으로 위치를 잡아, 글 높이가 바뀌어도 함께 움직임
+   - 글이 있는 쪽 아래 빈칸에 둔 것(--wide)은 넓은 화면(1100+)에서만 */
+.cj__head { position: relative; }
+
+.cj__deco {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+}
+
+/* 점: 살짝 찌그러진 동그라미(손그림 느낌) */
+.cj__deco--dot {
+  width: 9px;
+  height: 8px;
+  border-radius: 55% 45% 50% 50%;
+  opacity: 0.7;
+}
+
+.cj__deco--blue   { background-color: #8FA3C4; }
+.cj__deco--sage   { background-color: var(--sage-400); }
+.cj__deco--butter { background-color: var(--butter); }
+.cj__deco--peach  { background-color: #EBC2AE; }
+
+/* 반짝이: 채운 버터색 / 얇은 선 */
+.cj__deco--spark {
+  width: 18px;
+  height: 18px;
+  opacity: 0.85;
+
+  path { fill: var(--butter); }
+}
+
+.cj__deco--outline path {
+  fill: none;
+  stroke: #8FA3C4;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+/* 물결선 · 짧은 점선 */
+.cj__deco--wave,
+.cj__deco--dash {
+  width: 44px;
+  height: 11px;
+  opacity: 0.75;
+
+  path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+.cj__deco--sage-line path { stroke: var(--sage-400); }
+.cj__deco--blue-line path { stroke: #8FA3C4; }
+.cj__deco--dash { width: 30px; height: 8px; }
+.cj__deco--dash path { stroke: #C9B79A; stroke-width: 1.6; }
+
+/* 위치 — 제목 주변 */
+.cj__deco--h1 { top: 14px;  left: calc(50% - 250px); }
+.cj__deco--h2 { top: 44px;  left: calc(50% - 286px); width: 6px; height: 6px; }
+.cj__deco--h3 { top: -4px;  left: calc(50% + 236px); width: 15px; height: 15px; }
+
+/* 위치 — 정거장 (오른쪽 글 정거장은 왼쪽이 배지 쪽, 왼쪽 글 정거장은 오른쪽이 배지 쪽) */
+.cj__deco--s1a { top: 188px; left: 7%;  transform: rotate(-6deg); }        /* 교육: 글 아래 */
+.cj__deco--s2a { top: 6px;   left: 8%;  transform: rotate(10deg); }        /* 유인케어: 배지 바깥 */
+.cj__deco--s2b { top: 74px;  left: 15%; width: 7px; height: 6px; }
+.cj__deco--s3a { top: 30px;  right: 10%; }                                  /* 우리원넷: 배지 바깥 */
+.cj__deco--s3b { top: 58px;  right: 6%;  width: 6px; height: 6px; }
+.cj__deco--s4a { top: 186px; right: 9%; transform: rotate(4deg); }          /* 에스프리즘: 글 아래 */
+.cj__deco--s5a { top: 2px;   right: 13%; width: 15px; height: 15px; }       /* 진군: 배지 바깥 */
+.cj__deco--s5b { top: 84px;  right: 5%;  transform: rotate(-4deg); }
+.cj__deco--s6a { top: 36px;  left: 16%; }                                   /* 다음 정거장: 왼쪽 빈칸 */
+.cj__deco--s6b { top: 8px;   left: 11%; width: 6px; height: 6px; }
+
+/* 글 아래 빈칸에 둔 물결선은 넓은 화면에서만 (좁으면 글이 길어져 겹칠 수 있음) */
+@media (max-width: 1099px) {
+  .cj__deco--s1a,
+  .cj__deco--s4a { display: none; }
+}
+
+/* ---------- 걷는 캐릭터 ---------- */
+.cj__walker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: calc(var(--walker-h) * 150 / 328);   /* 스프라이트 한 칸 150 × 328 */
+  height: var(--walker-h);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: transform;
+}
+
+.cj__walker.is-ready { opacity: 1; }
+
+.cj__walker-sprite {
+  width: 100%;
+  height: 100%;
+  background: url('./walk-sprite.png') no-repeat;
+  background-size: 400% 100%;
+  background-position: 33.333% 0;   /* 멈췄을 때: 2번째 프레임(발이 모인 자세) */
+}
+
+.cj__walker.is-left .cj__walker-sprite { transform: scaleX(-1); }
+
+.cj__walker.is-walking .cj__walker-sprite {
+  animation: cj-walk var(--walk-dur, 0.6s) steps(4) infinite;
+}
+
+/* 0 → 33.3 → 66.7 → 100% (4칸) */
+@keyframes cj-walk {
+  from { background-position: 0% 0; }
+  to   { background-position: 133.333% 0; }
+}
+
+@keyframes cj-twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.8); }
+  50%      { opacity: 1;    transform: scale(1.15); }
+}
+
+/* ---------- 스크롤에 따라 바뀌는 상태 ---------- */
+.js .cj__body {
+  opacity: 0.35;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js .cj__stop.is-visible .cj__body { opacity: 1; transform: none; }
+
+.cj__stop.is-passed .cj__marker {
+  border-color: var(--ink);
+  color: var(--ink);
+  background-color: var(--tone);
+}
+
+.cj__stop--edu.is-passed .cj__marker { border-color: var(--sage-700); color: var(--sage-700); }
+
+.cj__stop.is-current .cj__marker {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--tone-deep) 35%, transparent);
+}
+
+.cj__stop.is-current .cj__period {
+  background-color: color-mix(in srgb, var(--tone-deep) 45%, var(--tone));
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--tone-deep) 70%, var(--ink));
+}
+
+.cj__stop--next.is-passed .cj__marker { border-style: solid; color: var(--surface); background-color: var(--blue-600); }
+
+/* ==========================================================
+   태블릿: 휘는 폭·간격을 줄임
+   ========================================================== */
+@media (max-width: 1099px) {
+  .cj { --sw: 52px; --gap: 44px; --walker-h: 100px; }
+  .cj__desc { font-size: 15px; }
+}
+
+/* ==========================================================
+   모바일: 왼쪽에 세로 길 하나, 글은 오른쪽
+   ========================================================== */
+@media (max-width: 767px) {
+  .cj {
+    --marker: 34px;
+    --road-w: 18px;
+    --walker-h: 72px;
+    --mx: 20px;            /* 점의 가로 위치(길 중심) */
+    padding-top: 80px;
+  }
+
+  .cj__head { margin-bottom: 36px; }
+  .cj__legend { max-width: 22em; }
+
+  .cj__stop { min-height: 0; padding: 0 0 36px 64px; }
+  .cj__stop--left { --mx: 32px; }
+
+  .cj__marker,
+  .cj__stop--left .cj__marker {
+    top: 0;
+    left: calc(var(--mx) - var(--marker) / 2);
+    font-size: 12.5px;
+  }
+
+  .cj__stop--edu .cj__marker { font-size: 16px; }
+
+  .cj__period,
+  .cj__stop--left .cj__period {
+    position: static;
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 12px;
+    font-size: 13px;
+    transform: none;
+  }
+
+  .cj__body,
+  .cj__stop--left .cj__body {
+    width: auto;
+    margin: 0;
+    padding-top: 0;
+    text-align: left;
+
+    .cj__tags { justify-content: flex-start; }
+  }
+
+  .cj__company { font-size: 18px; }
+  .cj__desc { font-size: 14.5px; }
+  .cj__path-dash { stroke-width: 1.5; stroke-dasharray: 7 9; }
+
+  .cj__stop--next { padding-bottom: 0; }
+  .cj__stop--next .cj__company { font-size: 26px; }
+  .cj__spark--1 { top: -14px; left: auto; right: 24px; }
+  .cj__spark--2 { top: 14px; left: auto; right: 8px; }
+  .cj__spark--3 { display: none; }
+
+  /* 배경 장식: 모바일은 3곳만 (제목 옆, 배지 오른쪽 빈칸) */
+  .cj__deco { display: none; }
+  .cj__deco--h1 { display: block; top: 8px; left: 12%; }
+  .cj__deco--h3 { display: block; top: 0; left: auto; right: 12%; }
+  .cj__deco--s3a { display: block; top: 10px; right: 8%; }
+  .cj__deco--s5a { display: block; top: 4px; right: 10%; }
+
+  .lab-panel { right: 10px; bottom: 10px; padding: 10px 12px; }
+  .lab-panel input[type='range'] { width: 120px; }
+}
+
+/* ==========================================================
+   동작 줄이기: 걷기·등장 효과 없이 위치만 바뀜
+   (.is-reduced 는 검토 도구의 미리보기용)
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .cj__walker-sprite { animation: none !important; }
+  .js .cj__body,
+  .js .cj__illust { opacity: 1; transform: none; transition: none; }
+  .cj.is-arrived .cj__spark { animation: none; opacity: 1; transform: none; }
+}
+
+.is-reduced {
+  .cj__walker-sprite { animation: none !important; }
+  .cj__body,
+  .cj__illust { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .cj.is-arrived .cj__spark { animation: none; opacity: 1; transform: none; }
+}

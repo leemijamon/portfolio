@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>테스트 시안 · 걸어온 길 (My Career Journey)</title>
+
+	<!-- 본 사이트와 같은 글꼴 -->
+	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap">
+
+	<link rel="stylesheet" href="./journey.css">
+</head>
+<body>
+<!--
+	테스트 시안 : 걸어온 길 — 캐릭터가 경력 길을 따라 걷는 스크롤 인터랙션
+	- 본 사이트(v2/index.html, src/) 파일은 건드리지 않는 독립 페이지
+	- 파일 : index.html / journey.css / journey.js / walk-sprite.png(4프레임, 칸 150×328)
+	- 확인 주소 : 개발 서버에서 /lab/career-journey/
+-->
+
+<p class="lab-note">테스트 시안 · 걸어온 길 — 본 사이트에는 아직 적용하지 않았어요. 천천히 스크롤해 보세요.</p>
+
+<!-- 위쪽 자리: About 상단(소개·키워드·다루는 도구)이 들어갈 자리 -->
+<div class="lab-placeholder" aria-hidden="true">
+	<p>About 상단 (캐릭터 · 말풍선 · 키워드 · 다루는 도구)</p>
+	<span>이 시안에서는 생략 · 아래로 스크롤</span>
+	<svg class="lab-placeholder__arrow" viewBox="0 0 14 22"><path d="M7 1v19M1 14l6 6 6-6"/></svg>
+</div>
+
+<!-- ================================================================
+	S02-4 about-career : 걸어온 길 (캐릭터가 따라 걷는 S자 길)
+================================================================= -->
+<section class="cj" id="career" aria-labelledby="cj-title">
+
+	<header class="cj__head">
+		<h2 class="cj__title" id="cj-title">걸어온 길</h2>
+		<p class="cj__sub">2012 – 2026 · 처음부터 지금까지</p>
+		<!-- 배경 장식: 작은 점 · 반짝이 (글보다 앞서 보이지 않게 작고 흐리게) -->
+		<span class="cj__deco cj__deco--dot cj__deco--blue cj__deco--h1" aria-hidden="true"></span><span class="cj__deco cj__deco--dot cj__deco--sage cj__deco--h2" aria-hidden="true"></span><span class="cj__deco cj__deco--spark cj__deco--h3" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z"/></svg></span>
+		<p class="cj__legend">정거장마다 그때 새로 손에 쥔 도구를 달았어요 · HTML/CSS는 교육 이후 모든 정거장의 기본이에요</p>
+	</header>
+
+	<div class="cj__road" id="cj-road">
+
+		<!-- 길 (JS가 정거장 위치를 재서 곡선을 그림) -->
+		<svg class="cj__path" aria-hidden="true" focusable="false">
+			<path class="cj__path-base" />
+			<path class="cj__path-done" />
+			<path class="cj__path-dash" />
+		</svg>
+
+		<ol class="cj__list">
+
+			<!-- 01 아비텍 : 디자이너의 시작 -->
+			<li class="cj__stop cj__stop--right" style="--tone:#FBEFC9; --tone-deep:#F4D47F;">
+				<span class="cj__marker" aria-hidden="true">01</span>
+				<p class="cj__period"><time datetime="2012-09">2012.09</time> – <time datetime="2015-02">2015.02</time></p>
+				<div class="cj__body">
+					<h3 class="cj__company">아비텍</h3>
+					<p class="cj__role">웹디자이너 · 대리</p>
+					<p class="cj__desc">해외구매대행 상품 상세페이지(스마트스토어·G마켓)를 만들고, 회사 홈페이지를 관리했어요.</p>
+					<ul class="cj__tags" aria-label="새로 손에 쥔 도구"><li>Photoshop</li><li>Illustrator</li></ul>
+				</div>
+				<!-- 미니 일러스트 01 : 디자이너의 시작 — 모니터 · 컬러 팔레트 -->
+				<figure class="cj__illust" aria-hidden="true">
+					<img src="../../src/assets/img/about/mini-illustration01.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+				</figure>
+			</li>
+
+			<!-- 쉼 웹 퍼블리싱 교육 -->
+			<li class="cj__stop cj__stop--left cj__stop--edu" style="--tone:#F3EBDD; --tone-deep:#E4D9C8;">
+				<span class="cj__marker" aria-hidden="true">쉼</span>
+				<p class="cj__period"><time datetime="2015-03">2015.03</time> – <time datetime="2016-06">2016.06</time></p>
+				<div class="cj__body">
+					<h3 class="cj__company">웹 퍼블리싱 교육</h3>
+					<p class="cj__role">쉬어 가는 정거장</p>
+					<p class="cj__desc">독학으로 익힌 HTML·CSS를 교육 과정에서 체계적으로 다시 배웠어요.</p>
+					<ul class="cj__tags" aria-label="새로 손에 쥔 도구"><li>HTML5</li><li>CSS3</li><li>jQuery</li></ul>
+				</div>
+				<!-- 미니 일러스트 02 : 웹 퍼블리싱 교육 — 책 · 코드 · 노트북 -->
+				<figure class="cj__illust" aria-hidden="true">
+					<img src="../../src/assets/img/about/mini-illustration02.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+				</figure>
+				<!-- 배경 장식 -->
+				<span class="cj__deco cj__deco--wave cj__deco--sage-line cj__deco--s1a" aria-hidden="true"><svg viewBox="0 0 50 12"><path d="M2 8C8 2 13 2 18 7s10 6 16 0 10-5 14-1"/></svg></span>
+			</li>
+
+			<!-- 02 (주)유인케어 -->
+			<li class="cj__stop cj__stop--right" style="--tone:#E6EADB; --tone-deep:#9DAA85;">
+				<span class="cj__marker" aria-hidden="true">02</span>
+				<p class="cj__period"><time datetime="2016-07">2016.07</time> – <time datetime="2019-01">2019.01</time></p>
+				<div class="cj__body">
+					<h3 class="cj__company">(주)유인케어</h3>
+					<p class="cj__role">웹퍼블리셔 · 주임연구원</p>
+					<p class="cj__desc">회사 홈페이지와 제품 소개 페이지, 키넥트 기반 재활기기 관리자 페이지를 만들었어요.</p>
+					<ul class="cj__tags" aria-label="새로 손에 쥔 도구"><li>관리자 페이지</li></ul>
+				</div>
+				<!-- 배경 장식 -->
+				<span class="cj__deco cj__deco--spark cj__deco--s2a" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z"/></svg></span><span class="cj__deco cj__deco--dot cj__deco--peach cj__deco--s2b" aria-hidden="true"></span>
+			</li>
+
+			<!-- 03 우리원넷 -->
+			<li class="cj__stop cj__stop--left" style="--tone:#E3EBF5; --tone-deep:#AFC2DE;">
+				<span class="cj__marker" aria-hidden="true">03</span>
+				<p class="cj__period"><time datetime="2019-06">2019.06</time> – <time datetime="2021-08">2021.08</time></p>
+				<div class="cj__body">
+					<h3 class="cj__company">우리원넷</h3>
+					<p class="cj__role">웹퍼블리셔 · 대리</p>
+					<p class="cj__desc">광고 플랫폼과 복지몰을 제작·운영하고, 상품 배너를 디자인했어요.</p>
+					<ul class="cj__tags" aria-label="새로 손에 쥔 도구"><li>ASP</li><li>배너 디자인</li></ul>
+				</div>
+				<!-- 배경 장식 -->
+				<span class="cj__deco cj__deco--dot cj__deco--sage cj__deco--s3a" aria-hidden="true"></span><span class="cj__deco cj__deco--dot cj__deco--butter cj__deco--s3b" aria-hidden="true"></span>
+			</li>
+
+			<!-- 04 에스프리즘 : 실무 경험과 성장 -->
+			<li class="cj__stop cj__stop--right" style="--tone:#FBE6DB; --tone-deep:#E9B9A2;">
+				<span class="cj__marker" aria-hidden="true">04</span>
+				<p class="cj__period"><time datetime="2021-09">2021.09</time> – <time datetime="2024-09">2024.09</time></p>
+				<div class="cj__body">
+					<h3 class="cj__company">에스프리즘 <small>LG U+ 협력업체</small></h3>
+					<p class="cj__role">웹퍼블리셔 · 대리</p>
+					<p class="cj__desc">LG U+ 알뜰모바일 다이렉트몰·홈페이지·제휴몰을 유지보수했어요.</p>
+					<ul class="cj__tags" aria-label="새로 손에 쥔 도구"><li>SCSS</li><li>Git</li><li>유지보수</li></ul>
+				</div>
+				<!-- 미니 일러스트 03 : 실무 경험과 성장 — 브라우저 · 웹페이지 -->
+				<figure class="cj__illust" aria-hidden="true">
+					<img src="../../src/assets/img/about/mini-illustration03.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+				</figure>
+				<!-- 배경 장식 -->
+				<span class="cj__deco cj__deco--wave cj__deco--blue-line cj__deco--s4a" aria-hidden="true"><svg viewBox="0 0 50 12"><path d="M2 8C8 2 13 2 18 7s10 6 16 0 10-5 14-1"/></svg></span>
+			</li>
+
+			<!-- 05 주식회사 진군 -->
+			<li class="cj__stop cj__stop--left" style="--tone:#E6EADB; --tone-deep:#9DAA85;">
+				<span class="cj__marker" aria-hidden="true">05</span>
+				<p class="cj__period"><time datetime="2025-01">2025.01</time> – <time datetime="2026-11">2026.11</time></p>
+				<div class="cj__body">
+					<h3 class="cj__company">주식회사 진군</h3>
+					<p class="cj__role">웹퍼블리셔 · 대리</p>
+					<p class="cj__desc">소조몰(신일제약)과 복지몰을 제작·운영하고, 상품 배너를 디자인했어요.</p>
+					<ul class="cj__tags" aria-label="새로 손에 쥔 도구"><li>Figma</li></ul>
+				</div>
+				<!-- 배경 장식 -->
+				<span class="cj__deco cj__deco--spark cj__deco--outline cj__deco--s5a" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z"/></svg></span><span class="cj__deco cj__deco--dash cj__deco--s5b" aria-hidden="true"><svg viewBox="0 0 32 8"><path d="M2 5l6-1.2M13 3.8l6 .6M24 4.6l5-1.4"/></svg></span>
+			</li>
+
+			<!-- 다음 정거장 -->
+			<li class="cj__stop cj__stop--right cj__stop--next" style="--tone:#E3EBF5; --tone-deep:#4F6B98;">
+				<span class="cj__marker" aria-hidden="true">→</span>
+				<div class="cj__body">
+					<h3 class="cj__company">다음 정거장</h3>
+					<p class="cj__desc">함께 만들 다음 이야기를 기다리고 있어요.</p>
+				</div>
+				<span class="cj__spark cj__spark--1" aria-hidden="true"></span>
+				<span class="cj__spark cj__spark--2" aria-hidden="true"></span>
+				<span class="cj__spark cj__spark--3" aria-hidden="true"></span>
+				<!-- 배경 장식 -->
+				<span class="cj__deco cj__deco--dot cj__deco--butter cj__deco--s6a" aria-hidden="true"></span><span class="cj__deco cj__deco--dot cj__deco--blue cj__deco--s6b" aria-hidden="true"></span>
+			</li>
+		</ol>
+
+		<!-- 걷는 캐릭터 (스프라이트 4프레임) -->
+		<div class="cj__walker" aria-hidden="true"><div class="cj__walker-sprite"></div></div>
+	</div>
+</section>
+
+<!-- 아래쪽 자리: Portfolio · Contact -->
+<div class="lab-placeholder lab-placeholder--end" aria-hidden="true">
+	<p>Portfolio · Contact</p>
+	<span>이 시안에서는 생략</span>
+</div>
+
+<!-- 검토용 조절판 (테스트 전용, 본 사이트에는 넣지 않음) -->
+<details class="lab-panel" id="lab-panel">
+	<summary class="lab-panel__title">검토 도구</summary>
+	<label><span>캐릭터 키 <output id="lab-size-out">112</output>px</span>
+		<input type="range" id="lab-size" min="60" max="120" step="2" value="112">
+	</label>
+	<label class="lab-panel__check"><input type="checkbox" id="lab-reduce"> 동작 줄이기 미리보기</label>
+</details>
+
+<script src="./journey.js"></script>
+</body>
+</html>

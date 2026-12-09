@@ -1,9 +1,9 @@
 // ==========================================================
 // main.scss — 진입점 (순서 = 적용 우선순위)
 //   1. base       : CSS 변수, 리셋, 타이포, 유틸리티
-//   2. layout     : 컨테이너, S00 헤더, S06 푸터
+//   2. layout     : 컨테이너, S00 헤더, S05 푸터
 //   3. components : 버튼, 배지, 섹션 제목, 카드, 모달, 토스트
-//   4. sections   : S01 ~ S05
+//   4. sections   : S01 ~ S04
 // ==========================================================
 
 // 1. Base
@@ -15,7 +15,7 @@
 // 2. Layout
 @use 'layout/container';
 @use 'layout/header';   // S00
-@use 'layout/footer';   // S06
+@use 'layout/footer';   // S05
 
 // 3. Components
 @use 'components/button';
@@ -29,6 +29,6 @@
 @use 'sections/hero';       // S01
 @use 'sections/hero-visual'; // S01-4 일러스트 모션
 @use 'sections/about';      // S02
-@use 'sections/skills';     // S03
-@use 'sections/portfolio';  // S04
-@use 'sections/contact';    // S05
+@use 'sections/about-journey'; // S02-4 걸어온 길
+@use 'sections/portfolio';  // S03
+@use 'sections/contact';    // S04

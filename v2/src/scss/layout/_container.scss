@@ -8,7 +8,6 @@
 .site-footer__inner,
 .hero__inner,
 .about__inner,
-.skills__inner,
 .portfolio__inner,
 .contact__inner {
   @include container;
@@ -17,7 +16,6 @@
 // 섹션 상하 여백
 .hero,
 .about,
-.skills,
 .portfolio,
 .contact {
   padding-block: var(--space-section);

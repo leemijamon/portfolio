@@ -1,127 +1,417 @@
 // ==========================================================
-// S02 about : 간단한 자기소개 · 요약 카드 · 경력
-// 블록: __intro(S02-1) / __summary(S02-2), __summary-item
-//       __career(S02-3), __career-item(--edu), __career-period, __career-company, __career-role, __career-work, __career-works
-// ※ About Figma 시안 전 — 내용이 읽히는 정도의 기본 배치만. 시안 확정 후 다시 스타일링
+// S02 about : 캐릭터 · 말풍선 소개 · 키워드 · 다루는 도구
+// Figma 「About v3 / Desktop 1440 · Mobile 390」 기준
+// 블록: __top(머리글 + S02-1 캐릭터 + S02-2 말풍선·키워드)
+//       __head / __character(-blob, -img), __doodle(--spark-lg, --spark-sm, --dot-sage, --dot-blue, --wave)
+//       __bubble(-hello) / __keywords, __keyword-list, __keyword(--blue, --sage, --apricot), -bar, -title, -desc, __keyword-dots
+//       __tools(S02-3), -head, -title, -sub, -also, __tool-list, __tool(--apricot, --blue, --sage, --butter), -icon
+// 걸어온 길(S02-4)은 _about-journey.scss
 // ==========================================================
 @use '../abstracts' as *;
 
-.about__inner {
+// 위쪽 영역: 모바일은 한 줄로(머리글 → 캐릭터 → 말풍선 → 키워드), PC는 왼쪽 캐릭터 · 오른쪽 글
+.about__top {
   display: grid;
-  gap: var(--space-7);
-}
+  grid-template-areas:
+    'head'
+    'character'
+    'bubble'
+    'keywords';
 
-.about__intro {
-  display: grid;
-  gap: var(--space-3);
-  max-width: 40em;
-  font-size: var(--fs-lg);
-}
-
-// ---------- S02-2 요약 카드 ----------
-.about__summary {
-  display: grid;
-  gap: var(--space-3);
-
-  @include mq(md) {
-    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 470px) minmax(0, 640px);
+    grid-template-areas:
+      'character head'
+      'character bubble'
+      'character keywords';
+    grid-template-rows: auto auto 1fr;
+    justify-content: space-between;
+    column-gap: var(--space-6);
   }
 }
 
-.about__summary-item {
-  padding: var(--space-5);
-  border: 1.5px solid var(--color-border);
-  border-radius: 20px;
+.about__head {
+  grid-area: head;
+  margin-bottom: 28px;
+
+  .section-head__eyebrow { margin-bottom: 10px; font-weight: var(--fw-bold); }
+  .section-head__title { font-size: clamp(1.6875rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.35; }
+
+  @include mq(lg) {
+    margin-bottom: 30px;
+  }
+}
+
+// ---------- S02-1 캐릭터 ----------
+.about__character {
+  position: relative;
+  grid-area: character;
+  justify-self: center;
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  margin-bottom: 22px;
+
+  @include mq(lg) {
+    align-self: start;
+    width: 100%;
+    max-width: 470px;
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+}
+
+// 파란 아치 (위는 둥글게, 아래는 살짝만)
+.about__character-blob {
+  position: absolute;
+  top: 12.8%;
+  left: 5.3%;
+  width: 89.4%;
+  height: 85.1%;
+  border-radius: 50% 50% 36px 36px / 50% 50% 36px 36px;
+  background-color: var(--color-tint-blue);
+}
+
+.about__character-img {
+  position: absolute;
+  top: 8.3%;
+  left: 10.6%;
+  width: 78.7%;
+  height: auto;
+}
+
+.about__doodle {
+  position: absolute;
+  display: block;
+
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+}
+
+.about__doodle--spark-lg,
+.about__doodle--spark-sm {
+  path { fill: var(--color-butter); }
+}
+
+.about__doodle--spark-lg { top: 8.5%;  left: 87.2%; width: 6.4%; aspect-ratio: 1; }
+.about__doodle--spark-sm { top: 19.6%; left: 94.7%; width: 3.8%; aspect-ratio: 1; }
+
+.about__doodle--dot-sage,
+.about__doodle--dot-blue {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.about__doodle--dot-sage { top: 25.5%; left: 1.3%; width: 2.6%; background-color: var(--color-sage-soft); }
+.about__doodle--dot-blue { top: 14.9%; left: 8.5%; width: 1.7%; background-color: var(--color-primary); }
+
+.about__doodle--wave {
+  top: 100%;
+  left: 76.6%;
+  width: 8.5%;
+  aspect-ratio: 40 / 16;
+
+  path { fill: none; stroke: var(--color-sage); stroke-width: 2.2; stroke-linecap: round; }
+}
+
+// ---------- S02-2 말풍선 소개 ----------
+.about__bubble {
+  position: relative;
+  grid-area: bubble;
+  display: grid;
+  gap: 8px;
+  padding: 22px 22px 24px;
+  border: 1.5px solid var(--color-text);
+  border-radius: 24px;
+  font-size: 15px;
+  line-height: 1.75;
   background-color: var(--color-surface);
 
-  dt {
-    font-size: var(--fs-sm);
-    color: var(--color-text-muted);
+  // 꼬리: 모바일은 위(캐릭터 쪽), PC는 왼쪽
+  &::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    border-top: 1.5px solid var(--color-text);
+    border-left: 1.5px solid var(--color-text);
+    background-color: var(--color-surface);
+    transform: rotate(45deg);
   }
-
-  dd {
-    margin-top: var(--space-1);
-    font-weight: var(--fw-semibold);
-  }
-}
-
-// ---------- S02-3 경력 타임라인 ----------
-.about__career {
-  display: grid;
-  border-top: 1.5px solid var(--color-border);
-}
-
-.about__career-item {
-  display: grid;
-  gap: var(--space-1) var(--space-5);
-  padding-block: var(--space-4);
-  border-bottom: 1px solid var(--color-border);
 
   @include mq(md) {
-    grid-template-columns: 11em minmax(0, 1fr) auto;
-    align-items: baseline;
+    gap: 10px;
+    padding: 26px 30px 28px;
+    font-size: 17px;
+  }
+
+  @include mq(lg) {
+    &::before {
+      top: 74px;
+      left: -9px;
+      border-top: 0;
+      border-bottom: 1.5px solid var(--color-text);
+    }
   }
 }
 
-.about__career-period {
-  font-size: var(--fs-sm);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-muted);
-}
-
-.about__career-company {
+.about__bubble-hello {
+  font-family: var(--font-hand);
+  font-size: 23px;
   font-weight: var(--fw-bold);
+  line-height: 1.25;
+  color: var(--color-primary);
 
-  small {
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-regular);
-    color: var(--color-text-muted);
-  }
-}
-
-.about__career-role {
-  font-size: var(--fs-sm);
-  color: var(--color-text-muted);
-}
-
-.about__career-work,
-.about__career-works {
   @include mq(md) {
-    grid-column: 2 / -1;
+    font-size: 26px;
   }
 }
 
-.about__career-work {
-  color: var(--color-text);
+// ---------- S02-2 키워드 창 카드 ----------
+.about__keywords {
+  grid-area: keywords;
+  min-width: 0;
+  margin-top: 20px;
+
+  @include mq(md) {
+    margin-top: 26px;
+  }
 }
 
-.about__career-works {
+// 모바일: 가로로 밀어 넘기는 슬라이드 (점은 src/js/main.js 가 맞춤)
+.about__keyword-list {
+  display: flex;
+  gap: 12px;
+  margin-inline: calc(var(--container-gutter) * -1);
+  padding-inline: var(--container-gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--container-gutter);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  @include mq(md) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+
+.about__keyword {
+  --kw: var(--color-primary);
+
+  flex: 0 0 252px;
+  overflow: hidden;
+  border: 1.5px solid var(--kw);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  scroll-snap-align: start;
+
+  @include mq(md) {
+    flex: none;
+  }
+}
+
+.about__keyword--sage    { --kw: var(--color-sage); }
+.about__keyword--apricot { --kw: var(--color-apricot); }
+
+.about__keyword-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding-inline: 12px;
+  color: var(--color-surface);
+  background-color: var(--kw);
+
+  i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  b {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: var(--fw-medium);
+  }
+}
+
+.about__keyword-title {
+  display: block;
+  padding: 14px 16px 0;
+  font-size: 19px;
+  font-weight: var(--fw-bold);
+  color: var(--kw);
+}
+
+.about__keyword-desc {
+  padding: 6px 16px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.about__keyword-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+
+  span {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--color-border);
+    transition: width var(--duration-base) var(--ease-out), background-color var(--duration-base);
+  }
+
+  .is-active {
+    width: 18px;
+    background-color: var(--color-primary);
+  }
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+// ---------- S02-3 다루는 도구 ----------
+.about__tools {
+  display: grid;
+  grid-template-areas:
+    'head'
+    'list'
+    'also';
+  gap: 16px;
+  margin-top: 48px;
+  padding: 24px 20px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 24px;
+  background-color: var(--color-surface);
+
+  @include mq(lg) {
+    grid-template-columns: 272px minmax(0, 1fr);
+    grid-template-areas:
+      'head list'
+      'also list';
+    grid-template-rows: auto 1fr;
+    gap: 6px 40px;
+    margin-top: 44px;
+    padding: 30px 40px;
+  }
+}
+
+.about__tools-head {
+  grid-area: head;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-1);
+  align-items: baseline;
+  gap: 4px 10px;
 
-  li {
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: var(--fs-xs);
-    background-color: var(--color-tint-sage);
-    color: var(--color-sage);
-  }
-
-  a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  @include mq(lg) {
+    display: grid;
+    gap: 6px;
   }
 }
 
-// 교육 기간: 회사 경력과 구분되게 한 단계 약하게
-.about__career-item--edu {
-  border-bottom-style: dashed;
+.about__tools-title {
+  font-family: var(--font-hand);
+  font-size: 26px;
+  line-height: 1.25;
 
-  .about__career-company {
-    font-weight: var(--fw-medium);
-    color: var(--color-text-muted);
+  @include mq(lg) {
+    font-size: 30px;
+  }
+}
+
+.about__tools-sub {
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+
+  @include mq(lg) {
+    font-size: 14px;
+  }
+}
+
+.about__tools-also {
+  grid-area: also;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+
+  span::after { content: ' ·'; }
+
+  @include mq(lg) {
+    font-size: 12.5px;
+
+    span { display: block; }
+    span::after { content: none; }
+  }
+}
+
+.about__tool-list {
+  grid-area: list;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 12px;
+
+  @include mq(md) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  @include mq(lg) {
+    align-self: center;
+    justify-content: flex-end;
+  }
+}
+
+.about__tool {
+  --tool: var(--color-primary);
+  --tool-bg: var(--color-tint-blue);
+
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: var(--fw-medium);
+  text-align: center;
+  white-space: nowrap;
+
+  @include mq(md) {
+    gap: 8px;
+    min-width: 64px;
+    font-size: 13px;
+  }
+}
+
+.about__tool--apricot { --tool: var(--color-apricot); --tool-bg: var(--color-tint-apricot); }
+.about__tool--sage    { --tool: var(--color-sage);    --tool-bg: var(--color-tint-sage); }
+.about__tool--butter  { --tool: #8A6A1F;              --tool-bg: #FBEFC9; }
+
+.about__tool-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1.2px solid var(--tool);
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: var(--fw-bold);
+  color: var(--tool);
+  background-color: var(--tool-bg);
+
+  @include mq(md) {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    font-size: 20px;
   }
 }

@@ -1,6 +1,7 @@
 // ==========================================================
 // main.js
 // ==========================================================
+import { initJourney } from './journey.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -42,3 +43,34 @@ if (heroVisual && 'IntersectionObserver' in window) {
   });
   observer.observe(heroVisual);
 }
+
+
+// S02-2 about-keywords : 모바일 키워드 슬라이드 — 지금 보이는 카드에 맞춰 점 표시
+const keywordList = document.querySelector('.about__keyword-list');
+const keywordDots = document.querySelectorAll('.about__keyword-dots span');
+
+if (keywordList && keywordDots.length) {
+  const cards = Array.from(keywordList.children);
+  let ticking = false;
+
+  const updateDots = () => {
+    ticking = false;
+    const left = keywordList.getBoundingClientRect().left;
+    let active = 0;
+    let best = Infinity;
+    cards.forEach((card, i) => {
+      const d = Math.abs(card.getBoundingClientRect().left - left);
+      if (d < best) { best = d; active = i; }
+    });
+    // 끝까지 밀면 마지막 카드
+    if (keywordList.scrollLeft + keywordList.clientWidth >= keywordList.scrollWidth - 2) active = cards.length - 1;
+    keywordDots.forEach((dot, i) => dot.classList.toggle('is-active', i === active));
+  };
+
+  keywordList.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateDots); }
+  }, { passive: true });
+}
+
+// S02-4 about-career : 걸어온 길 캐릭터 걷기
+initJourney();

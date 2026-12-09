@@ -17,7 +17,8 @@
 | Contact | 이름/이메일/제목/메시지 폼 → Google Apps Script | `<table>` 레이아웃 폼 |
 
 ### 1-2. 유지할 점
-- 섹션 순서(Home → About → Skills → Portfolio → Contact)와 고정 내비 + 스크롤 위치에 따른 메뉴 활성화 → 이번에도 그대로 간다.
+- 고정 내비 + 스크롤 위치에 따른 메뉴 활성화 → 이번에도 그대로 간다.
+- 섹션 순서는 **Home → About → Portfolio → Contact**로 줄인다. Skills는 따로 두지 않고 About 안에 합친다(2026-12-09 결정).
 - 디자인(컬러·일러스트·레이아웃)은 **가져가지 않는다.** v2는 새로 디자인한다.
 
 ### 1-3. 30초 관점에서의 문제점
@@ -27,7 +28,7 @@
 | 2 | "5년차"로 표기 (현재 12년차) | 신뢰도 하락 | 경력 갱신 |
 | 3 | Portfolio가 캐러셀 → 첫 화면에 1개만 보이고, 나머지는 클릭해야 봄 | 담당자는 대부분 넘기지 않음 | 그리드로 전부 한눈에, 대표작 2~3개는 크게 |
 | 4 | 프로젝트마다 이름·한 줄 설명만 있음. 내 역할(디자인/퍼블)·기술·기여도 없음 | "이걸 혼자 했는지" 판단 불가 | 역할 배지 + 기술 태그 + 한 줄 성과 |
-| 5 | 6개 중 2개는 링크 없음, 종료된 사이트 다수 | 깨진 링크 = 감점 | 라이브 링크에 의존하지 않고 캡처 기반 상세로 보여줌(3-5 참고). 링크 연결은 마지막 단계 |
+| 5 | 6개 중 2개는 링크 없음, 종료된 사이트 다수 | 깨진 링크 = 감점 | 라이브 링크에 의존하지 않고 캡처 기반 상세로 보여줌(3-4 참고). 링크 연결은 마지막 단계 |
 | 6 | Skills에 Figma 없음, Wordpress 포함. 설명이 "가능합니다" 수준 | 최신 툴 미보유로 보임 | Figma 추가, 스킬마다 "실무에서 한 일" 근거 |
 | 7 | 오탈자: "My creaitce work", "웹퍼플리셔", "Reward Plaform" | 퍼블리셔에게 치명적 | 카피 전수 검수 |
 | 8 | 코드: `<table>` 폼, `type="mail"`(잘못된 값), IE 조건부 주석, jQuery 2.1.3, `<h1>` 안에 `<p>` | 소스 보기를 하는 기술 면접관에게 감점 | 시맨틱 HTML, 최신 CSS, 접근성 |
@@ -56,7 +57,7 @@
 | 10~25초 | Portfolio 대표작 3개 | 실제 결과물 퀄리티와 내 역할 |
 | 25~30초 | 고정 CTA / Contact | 이메일, 이력서 PDF |
 
-→ 그래서 **Hero 아래에 핵심 수치**를 두고, **내비에 "이력서 PDF" 버튼을 항상 노출**한다. 섹션 순서는 유지하되 About·Skills는 짧게 압축해서 Portfolio까지 스크롤 2~3번 안에 도달하게 한다.
+→ 그래서 **Hero 아래에 핵심 수치**를 두고, **내비에 "이력서 PDF" 버튼을 항상 노출**한다. Skills는 About에 합치고 About은 짧게 압축해서 Portfolio까지 스크롤 2~3번 안에 도달하게 한다.
 
 ### 2-3. 성공 기준
 - 첫 화면(1440×900, 390×844)에 이름·연차·강점 문장·CTA가 모두 보인다.
@@ -70,7 +71,7 @@
 ## 3. 섹션별 요구사항
 
 ### 3-1. Header (공통)
-- 고정 헤더: 로고(이름) / Home · About · Skills · Portfolio · Contact / **이력서 PDF 버튼**.
+- 고정 헤더: 로고(이름) / Home · About · Portfolio · Contact / **이력서 PDF 버튼**.
 - 스크롤 위치에 맞춰 메뉴 활성화(IntersectionObserver), 클릭 시 부드러운 스크롤.
 - 모바일(≤768px): 햄버거 → 전체 화면 메뉴, `aria-expanded`, ESC로 닫힘, 열렸을 때 포커스 가둠.
 - 스크롤을 내리면 헤더 높이 축소 + 배경 반투명.
@@ -106,13 +107,15 @@
   - 빼는 것: 눈 깜박임, 손가락 디테일, 말풍선 등장 연출.
   - 모션 줄이기 설정 시 모션 없음, 화면 밖이면 정지. CSS만 사용(라이브러리 없음).
 
-### 3-3. About — 간단한 자기소개
+### 3-3. About — 간단한 자기소개 + 기술
 - 3~4문장, 최대 200자. "웹디자이너로 시작 → 직접 구현하고 싶어 퍼블리싱 → 지금은 둘 다 하는 12년차" 흐름은 유지.
 - 옆에 **요약 카드**: 경력 12년 / 주요 업종(쇼핑몰, 기업 홈페이지, 플랫폼 소개, 기관) / 작업 범위(기획 참여 · UI 디자인 · 반응형 퍼블리싱 · 유지보수).
 - 선택: 간단한 경력 타임라인(회사/기간/역할 3~4줄). 상세 이력은 PDF로 넘긴다.
 
-### 3-4. Skills — HTML/CSS, jQuery, Figma, Photoshop & Illustrator
-- 카드 4개, 각 카드에 **"할 수 있다" 대신 "실무에서 한 일"** 2~3줄 + 대표 키워드 태그.
+#### About 안 기술 영역 (예전 3-4 Skills, 2026-12-09 About에 합침)
+- 따로 섹션·메뉴를 두지 않고 About 안에 블록으로 넣는다. 배치·모양은 About 시안에서 정한다.
+- 기술: HTML/CSS, jQuery, Figma, Photoshop & Illustrator
+- 기술마다 **"할 수 있다" 대신 "실무에서 한 일"** 1~2줄 + 대표 키워드 태그.
 - 퍼센트 바·별점은 쓰지 않는다(근거 없는 숫자로 보임).
 
 | 스킬 | 문구 방향 | 태그 예시 |
@@ -124,7 +127,7 @@
 
 - 하단에 한 줄로 "함께 써 본 것": React(Vite), Git/GitHub, Vercel, Wordpress — 작은 텍스트 태그로만.
 
-### 3-5. Portfolio — 작업 소개 (가장 중요)
+### 3-4. Portfolio — 작업 소개 (가장 중요)
 **레이아웃**: 캐러셀 대신 그리드.
 - 대표작(Featured) 2~3개: 넓은 카드(이미지 크게 + 설명).
 - 나머지: 2~3열 그리드 카드.
@@ -194,7 +197,7 @@
 
 > 추천 대표작 3개: **Squash(최신 기술) · OFF HOUR(퍼블리싱 퀄리티) · 소조몰(디자인 사고)** — 12년차가 "옛날 방식에 머물지 않았다"는 인상을 준다. 실서비스 경험은 착착착으로 보완.
 
-### 3-6. Contact — 포부와 연락 수단
+### 3-5. Contact — 포부와 연락 수단
 - 포부 2~3문장(예: "디자인과 구현 사이의 간극을 줄이는 사람이 되겠습니다. 디자인 시스템과 접근성을 갖춘 화면으로 팀의 속도를 올리고 싶습니다.").
 - 연락 수단을 **폼보다 먼저** 노출:
   - 이메일: 표시 + `복사` 버튼(복사 완료 토스트) + `mailto:`
@@ -203,7 +206,7 @@
   - 전화번호는 노출 여부 선택(노출 시 모바일에서 `tel:`)
 - 메시지 폼은 선택 사항. 넣는다면 기존 Google Apps Script를 재사용하되 `<table>` 대신 `<form>`+`<label>` 구조, 전송 상태(전송 중/완료/실패) 표시.
 
-### 3-7. Footer
+### 3-6. Footer
 - © 2026 이미자 · "이 사이트는 직접 디자인하고 퍼블리싱했습니다 — 소스 보기 / GitHub" 한 줄(퍼블리셔 어필 포인트).
 
 ---
@@ -217,7 +220,7 @@
 | B. React + Vite | 이미 Squash에서 사용, 데이터 기반 렌더링 편함 | 소스 보기에서 마크업이 안 보임, 원페이지에 과함 |
 | C. 순수 HTML/CSS (빌드 없음) | 가장 단순 | SCSS·이미지 최적화 자동화 불가 |
 
-**→ A로 간다.** Vite는 SCSS 컴파일·이미지 처리·번들링 용도로만 쓰고 결과물은 순수 정적 파일. jQuery는 Skills에 있는 기술이지만 이 사이트에서는 Vanilla JS로 구현해서 "jQuery도 쓰고, 없이도 짤 수 있다"를 보여준다.
+**→ A로 간다.** Vite는 SCSS 컴파일·이미지 처리·번들링 용도로만 쓰고 결과물은 순수 정적 파일. jQuery는 About 기술 영역에 있는 기술이지만 이 사이트에서는 Vanilla JS로 구현해서 "jQuery도 쓰고, 없이도 짤 수 있다"를 보여준다.
 
 ### 4-2. 폴더 구조
 ```
@@ -228,7 +231,7 @@ portfolio/
 │  │  ├─ abstracts/  _tokens.scss _mixins.scss
 │  │  ├─ base/       _reset.scss _typography.scss
 │  │  ├─ layout/     _header.scss _footer.scss
-│  │  ├─ sections/   _hero.scss _about.scss _skills.scss _portfolio.scss _contact.scss
+│  │  ├─ sections/   _hero.scss _about.scss _portfolio.scss _contact.scss
 │  │  └─ main.scss
 │  ├─ js/
 │  │  ├─ main.js        ← 진입점
@@ -244,17 +247,16 @@ portfolio/
 ```
 - 위 구조의 `index.html`·`src/`·`vite.config.js`는 개발 중에는 `v2/` 폴더 안에 있다(`v2/src/scss/...`). SCSS는 `@use`/`@forward` 모듈 방식, 폴더는 `abstracts`(토큰·브레이크포인트·믹스인) / `base` / `layout` / `components` / `sections`.
 - **개발 중에는 `v2/index.html`에서 작업**하고, 루트의 기존 포트폴리오는 그대로 둔다(현재 라이브 사이트 보호). 루트로 옮기고 기존 사이트를 `legacy/`로 보내는 작업은 마지막 단계(주소 연결·배포)에서 한다.
-- 섹션 이름 규칙: 섹션 코드 `S00`~`S06` + 이름(`S01-hero`)을 주석과 `data-section`에 같이 쓰고, `id`는 내비 이동용(`#hero`), class는 섹션 이름 기준 BEM(`hero__title`), 프로젝트 카드는 `id="project-작업명"`. 섹션 안 블록은 `S01-1 hero-copy`처럼 하위 번호를 붙인다.
+- 섹션 이름 규칙: 섹션 코드 `S00`~`S05` + 이름(`S01-hero`)을 주석과 `data-section`에 같이 쓰고, `id`는 내비 이동용(`#hero`), class는 섹션 이름 기준 BEM(`hero__title`), 프로젝트 카드는 `id="project-작업명"`. 섹션 안 블록은 `S01-1 hero-copy`처럼 하위 번호를 붙인다.
 
 | 코드 | 이름 | 내용 |
 |---|---|---|
 | S00 | site-header | 고정 헤더 · 내비 · 이력서 버튼 |
 | S01 | hero | hero-copy · hero-stats · hero-cta · hero-visual |
-| S02 | about | about-intro · about-summary · about-career |
-| S03 | skills | skills-list(skill-html-css / skill-jquery / skill-figma / skill-ps-ai) · skills-extra |
-| S04 | portfolio | portfolio-filter · portfolio-featured · portfolio-grid · portfolio-others · project-modal |
-| S05 | contact | contact-vision · contact-channels · contact-form |
-| S06 | site-footer | 제작 안내 · 저작권 |
+| S02 | about | about-intro · about-summary · about-career · about-skills(예전 S03 skills를 합침, 2026-12-09) |
+| S03 | portfolio | portfolio-filter · portfolio-featured · portfolio-grid · portfolio-others · project-modal |
+| S04 | contact | contact-vision · contact-channels · contact-form |
+| S05 | site-footer | 제작 안내 · 저작권 |
 
 - 기존 작업물 폴더 경로(`/portfolio/oorione/...`)는 바꾸지 않는다 — 외부에 퍼진 링크가 깨지지 않게.
 - 기존 포트폴리오는 `legacy/`로 옮겨 보관.
@@ -308,9 +310,9 @@ portfolio/
 | 단계 | 내용 | 결과물 |
 |---|---|---|
 | 0 | 콘텐츠 확정: Hero 카피, About, 스킬 문구, 프로젝트 선정·역할·캡처, 이력서 PDF | 텍스트·이미지 준비 |
-| 1 | Figma 시안: 토큰, PC/모바일 5개 섹션, 카드·모달 컴포넌트 | Figma 파일 |
+| 1 | Figma 시안: 토큰, PC/모바일 4개 섹션, 카드·모달 컴포넌트 | Figma 파일 |
 | 2 | 세팅: Vite + SCSS 구조, 기존 사이트 `legacy/` 이동 | 로컬에서 빈 페이지 실행 |
-| 3 | 마크업 + 스타일: Header → Hero → About → Skills → Portfolio → Contact → Footer | 정적 완성 (외부 링크는 `#` 자리만) |
+| 3 | 마크업 + 스타일: Header → Hero → About(기술 포함) → Portfolio → Contact → Footer | 정적 완성 (외부 링크는 `#` 자리만) |
 | 4 | 인터랙션: 내비, 등장, 카운트업, 필터, 모달, 복사 | 기능 완성 |
 | 5 | QA: 크로스브라우징(Chrome, Safari, Edge, Samsung Internet), 반응형, Lighthouse, W3C 검사, 오탈자 | 체크리스트 통과 |
 | 6 | **주소 연결 (마지막)**: 살아 있는 사이트 확인 → `projects.js`에 Live/Code 링크 입력, 이력서 PDF·GitHub·이메일 연결, 깨진 링크 점검 | 깨진 링크 0 |
@@ -324,7 +326,7 @@ portfolio/
 - [ ] 경력 요약 3~4줄(회사/기간/역할)
 - [ ] 대표작 3개 + 나머지 작업 선정, 각각 역할·기여도·기간·핵심 작업 3가지
 - [ ] 작업 캡처(PC 1920 / 모바일 390 전체 화면) — 종료된 사이트는 PSD·시안·로컬 소스에서 확보
-- [ ] 각 작업을 메인 그리드 / 그 외 작업 / 제외 중 어디에 둘지 분류 (3-5 기준)
+- [ ] 각 작업을 메인 그리드 / 그 외 작업 / 제외 중 어디에 둘지 분류 (3-4 기준)
 - [ ] LG U+ 유모바일: 유지보수 기간, 실제로 한 작업 목록, 직접 작업한 페이지 캡처
 - [ ] 네이버웹툰·헤이폴: 브릿지 배너 + 기획전 몰 모바일 화면 이미지
 - [ ] 착착착: 보유 캡처 정리, 작업 규모(페이지 수·기간·역할)
